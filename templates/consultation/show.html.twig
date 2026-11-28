@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+{% block title %}Consultation{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Consultation du {{ c.date|date('d/m/Y H:i') }}</h1>
+    {% if is_granted('CONSULTATION_EDIT', c) %}
+        <div><a class="btn btn-primary" href="{{ path('consultation_edit', {id: c.id}) }}">Modifier</a>
+        <a class="btn btn-outline-primary" href="{{ path('ordonnance_new', {id: c.id}) }}">Ajouter une ordonnance</a></div>
+    {% endif %}
+</div>
+<dl class="row bg-white p-3 border rounded">
+    <dt class="col-sm-3">Patient</dt><dd class="col-sm-9">{{ c.dossier.patient.nomComplet }}</dd>
+    <dt class="col-sm-3">Médecin</dt><dd class="col-sm-9">Dr {{ c.medecin.nomComplet }}</dd>
+    <dt class="col-sm-3">Diagnostic</dt><dd class="col-sm-9">{{ c.diagnosticChiffre|nl2br }}</dd>
+    <dt class="col-sm-3">Observations</dt><dd class="col-sm-9">{{ c.notesChiffrees ? c.notesChiffrees|nl2br : '—' }}</dd>
+    {% if c.dateModification %}<dt class="col-sm-3">Modifiée le</dt><dd class="col-sm-9">{{ c.dateModification|date('d/m/Y H:i') }}</dd>{% endif %}
+</dl>
+<h2 class="h5 mt-4">Ordonnances</h2>
+<table class="table bg-white"><thead><tr><th>Date</th><th>Médicament</th><th>Posologie</th><th>Durée</th></tr></thead><tbody>
+{% for o in c.ordonnances %}
+    <tr><td>{{ o.dateEmission|date('d/m/Y') }}</td><td>{{ o.medicament }}</td><td>{{ o.posologie }}</td><td>{{ o.duree }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">Aucune ordonnance.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

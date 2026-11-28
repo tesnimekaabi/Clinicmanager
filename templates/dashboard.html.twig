@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block body %}
+<h1 class="h3 mb-4">Tableau de bord</h1>
+{% if is_granted('ROLE_PATIENT') %}
+    <h2 class="h5">Mes prochains rendez-vous</h2>
+    {% include 'rdv/_table.html.twig' with {rdvs: rdvs} %}
+    <a class="btn btn-primary" href="{{ path('rdv_new') }}">Prendre un rendez-vous</a>
+{% else %}
+    <div class="row g-3 mb-4">
+        {% for statut, label in {'planifie': 'Planifiés', 'confirme': 'Confirmés', 'termine': 'Terminés', 'annule': 'Annulés'} %}
+        <div class="col-6 col-md-3"><div class="card card-body text-center">
+            <div class="display-6">{{ stats[statut]|default(0) }}</div><div class="text-muted">{{ label }} aujourd'hui</div>
+        </div></div>
+        {% endfor %}
+    </div>
+    {% if is_granted('ROLE_ADMIN') %}
+        <h2 class="h5">Alertes de sécurité récentes</h2>
+        <p class="text-muted small">Une alerte signale un comportement inhabituel : elle doit être analysée dans son contexte, elle ne prouve pas une attaque.</p>
+        <table class="table table-sm bg-white">
+            <thead><tr><th>Date</th><th>Alerte</th><th>Utilisateur</th><th>Détail</th><th>IP</th></tr></thead>
+            <tbody>
+            {% for a in alertes %}
+                <tr class="table-warning"><td>{{ a.dateCreation|date('d/m/Y H:i') }}</td><td>{{ a.action }}</td>
+                    <td>{{ a.utilisateur ? a.utilisateur.courriel : '—' }}</td><td>{{ a.details }}</td><td>{{ a.adresseIP }}</td></tr>
+            {% else %}<tr><td colspan="5" class="text-muted">Aucune alerte.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <h2 class="h5">Planning du jour</h2>
+        {% include 'rdv/_table.html.twig' with {rdvs: rdvs} %}
+    {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Journal d'audit{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Journal d'audit</h1>
+<form class="row g-2 mb-3" method="get"><div class="col-auto"><input class="form-control" name="action" value="{{ filtre }}" placeholder="ex. ACCES_REFUSE" pattern="[A-Z_]{3,60}"></div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Filtrer</button> <a class="btn btn-link" href="{{ path('admin_audit') }}">Tout</a></div></form>
+<table class="table table-sm bg-white"><thead><tr><th>Date</th><th>Action</th><th>Utilisateur</th><th>Entité</th><th>Détail</th><th>IP</th></tr></thead><tbody>
+{% for e in entries %}
+    <tr class="{{ e.alerte ? 'table-warning' : '' }}"><td>{{ e.dateCreation|date('d/m/Y H:i:s') }}</td><td>{{ e.action }}</td>
+        <td>{{ e.utilisateur ? e.utilisateur.courriel : '—' }}</td>
+        <td>{{ e.typeEntite }}{{ e.identifiantEntite ? ' #' ~ e.identifiantEntite : '' }}</td><td>{{ e.details }}</td><td>{{ e.adresseIP }}</td></tr>
+{% else %}<tr><td colspan="6" class="text-muted">Aucune entrée.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

@@ -1,0 +1,18 @@
+parameters:
+    app.audit.denied_threshold: 5       # refus d'acces avant alerte
+    app.audit.denied_window: '10 minutes'
+    app.audit.login_threshold: 5        # echecs de connexion avant alerte
+    app.audit.login_window: '15 minutes'
+    app.max_failed_logins: 5            # verrouillage du compte
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Doctrine/'
+            - '../src/Kernel.php'

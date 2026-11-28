@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Rendez-vous{% if jour %} du {{ jour|date('d/m/Y') }}{% endif %}</h1>
+    {% if is_granted('ROLE_PATIENT') or is_granted('ROLE_SECRETAIRE') %}<a class="btn btn-primary" href="{{ path('rdv_new') }}">Nouveau</a>{% endif %}
+</div>
+{% if jour %}
+<form class="row g-2 mb-3" method="get"><div class="col-auto"><input class="form-control" type="date" name="date" value="{{ jour|date('Y-m-d') }}"></div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Afficher</button></div></form>
+{% endif %}
+{% include 'rdv/_table.html.twig' with {rdvs: rdvs} %}
+{% endblock %}

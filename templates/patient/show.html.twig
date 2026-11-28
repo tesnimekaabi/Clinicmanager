@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ patient.nomComplet }}{% endblock %}
+{% block body %}
+<h1 class="h3">{{ patient.nomComplet }}</h1>
+<p class="text-muted">Informations administratives uniquement — les données médicales ne sont pas accessibles au secrétariat.</p>
+<dl class="row bg-white p-3 border rounded">
+    <dt class="col-sm-3">Courriel</dt><dd class="col-sm-9">{{ patient.courriel }}</dd>
+    <dt class="col-sm-3">Date de naissance</dt><dd class="col-sm-9">{{ patient.dateNaissance ? patient.dateNaissance|date('d/m/Y') : '—' }}</dd>
+    <dt class="col-sm-3">Téléphone</dt><dd class="col-sm-9">{{ patient.telephone ?: '—' }}</dd>
+    <dt class="col-sm-3">N° d'assurance</dt><dd class="col-sm-9">{{ patient.numeroAssurance ?: '—' }}</dd>
+</dl>
+<a class="btn btn-primary" href="{{ path('patient_edit', {id: patient.id}) }}">Modifier</a>
+<a class="btn btn-link" href="{{ path('patient_index') }}">Retour</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Factures{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Factures</h1>
+<table class="table bg-white align-middle"><thead><tr><th>N°</th><th>Émise le</th><th>Patient</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>
+{% for f in factures %}
+    <tr><td>{{ f.id }}</td><td>{{ f.dateEmission|date('d/m/Y') }}</td><td>{{ f.rendezVous.patient.nomComplet }}</td><td>{{ f.montant }} TND</td>
+        <td><span class="badge text-bg-{{ f.statut == 'payee' ? 'success' : 'warning' }}">{{ f.statut }}</span></td>
+        <td class="text-end">{% if f.statut != 'payee' %}
+            <form method="post" action="{{ path('facture_pay', {id: f.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('facture' ~ f.id) }}">
+            <button class="btn btn-sm btn-success">Marquer payée</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="text-muted">Aucune facture.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

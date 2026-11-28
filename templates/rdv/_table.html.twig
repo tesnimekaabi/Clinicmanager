@@ -1,0 +1,35 @@
+<table class="table bg-white align-middle">
+    <thead><tr><th>Horaire</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rdvs %}
+        <tr>
+            <td>{{ r.dateHeureDebut|date('d/m/Y H:i') }}</td>
+            <td>{{ r.patient.nomComplet }}</td>
+            <td>Dr {{ r.medecin.nom }}</td>
+            <td>{{ r.motif }}</td>
+            <td><span class="badge text-bg-secondary">{{ r.statut }}</span></td>
+            <td class="text-end">
+                {% if is_granted('RDV_CONFIRM', r) %}
+                    <form class="d-inline" method="post" action="{{ path('rdv_confirm', {id: r.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('rdv' ~ r.id) }}">
+                        <button class="btn btn-sm btn-success">Confirmer</button></form>
+                {% endif %}
+                {% if is_granted('RDV_CANCEL', r) %}
+                    <form class="d-inline" method="post" action="{{ path('rdv_cancel', {id: r.id}) }}" onsubmit="return confirm('Annuler ce rendez-vous ?')">
+                        <input type="hidden" name="_token" value="{{ csrf_token('rdv' ~ r.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Annuler</button></form>
+                {% endif %}
+                {% if is_granted('RDV_CONSULT', r) %}
+                    <a class="btn btn-sm btn-primary" href="{{ path('consultation_new', {id: r.id}) }}">Consultation</a>
+                {% endif %}
+                {% if r.consultation and is_granted('CONSULTATION_VIEW', r.consultation) %}
+                    <a class="btn btn-sm btn-outline-primary" href="{{ path('consultation_show', {id: r.consultation.id}) }}">Voir</a>
+                {% endif %}
+                {% if is_granted('ROLE_SECRETAIRE') and not r.facture and r.statut != 'annule' %}
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('facture_new', {id: r.id}) }}">Facturer</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}<tr><td colspan="6" class="text-muted">Aucun rendez-vous.</td></tr>{% endfor %}
+    </tbody>
+</table>

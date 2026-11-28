@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Patients{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Patients</h1>
+    <a class="btn btn-primary" href="{{ path('patient_new') }}">Nouveau patient</a></div>
+<form class="row g-2 mb-3" method="get"><div class="col-auto"><input class="form-control" name="q" value="{{ q }}" placeholder="Nom, prénom, courriel" maxlength="100"></div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Rechercher</button></div></form>
+<table class="table bg-white"><thead><tr><th>Nom</th><th>Courriel</th><th>Téléphone</th><th></th></tr></thead><tbody>
+{% for p in patients %}
+    <tr><td>{{ p.nom }} {{ p.prenom }}</td><td>{{ p.courriel }}</td><td>{{ p.telephone }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ path('patient_show', {id: p.id}) }}">Fiche</a></td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">Aucun résultat.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

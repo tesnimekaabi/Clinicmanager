@@ -87,3 +87,4 @@ HTTPS obligatoire, `APP_ENV=prod APP_DEBUG=0`, `cookie_secure: true`, `trusted_p
 3. Consultations, tableau de bord, journalisation et alertes : `ConsultationController`, `DossierController`, `DashboardController`, `AuditLogger`, `SecuritySubscriber`.
 Relecture croisée du code et test commun des permissions.
 # Clinicmanager
+# Clinicmanagerdesign
